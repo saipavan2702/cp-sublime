@@ -121,14 +121,15 @@ int main(){
     map<int,pair<int,int>>last;
     int cnt=0,prev=-1;
     for(int i=0;i<n;i++){
-        auto &entry = last.try_emplace(v[i], -1, -1).first->second;
-        auto [x, y] = entry;
-
-        if(prev!=-1 and prev<=y)cnt++;
-        if(x<=i and prev<x)cnt++;
-
-        entry = {i, x};
-        prev = max(prev, x);
+        if(last.find(v[i])==last.end()) {
+            last[v[i]]={i,-1};
+       }else {
+            auto [x,y] = last[v[i]];
+            last[v[i]]={i,x};
+            if(prev!=-1 and prev<=y)cnt++;
+            if(x<=i and prev<x)cnt++;
+        }
+        prev=max(prev,last[v[i]].second);
     }
     cout<<cnt<<endl;
   }
